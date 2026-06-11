@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>AnuTravels</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/brands.min.css" integrity="sha512-WxpJXPm/Is1a/dzEdhdaoajpgizHQimaLGL/QqUIAjIihlQqlPQb1V9vkGs9+VzXD7rgI6O+UsSKl4u5K36Ydw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<style>
+    .root{
+        --text-primary: rgb(10, 25, 63);
+        --background-primary: rgb(2, 18, 43);
+    }
+    nav{
+        background-color: rgb(241, 237, 237);
+        width:100%;
+        display:flex;
+        justify-content: right;
+        padding: 20px;
+        position: fixed;
+        top:0;
+        right:0;
+    }
+    nav a{
+        right:60px;
+        position:relative;
+        text-decoration: none;
+        display: inline;
+        font-size: 20px;
+        padding:0px;
+        margin: 0px 15px;
+        color: var(--text-primary);
+        font-weight: bold;
+        transition: color 0.3s ease;
+    }
+    nav a:hover{
+        color: rgb(138, 138, 203);
+    }
+    nav a::after{
+        content: "";
+        position: absolute;
+        width: 0%;
+        height: 2px;
+        background-color: rgb(155, 155, 198);
+        bottom: -2px;
+        left: 0;
+        transition: width 0.4s ease-in-out;
+    }
+    nav a:hover::after{
+        width: 98%;
+    }
+    .logo p{
+        position:fixed;
+        display:flex;
+        top:18px;
+        left:50px;
+        letter-spacing:0.5px;
+        padding:0;
+        margin:0;
+        font-family:sans-serif;
+        font-weight: bold;
+        font-size: 28px;
+        color: rgb(10, 25, 63);
+        z-index: 2;
+    }
+    .hero{
+        background: linear-gradient(115deg, rgba(2, 2, 15, 0.92)0%, rgba(35, 35, 72, 0.88)100%), url("image.png");
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        min-height: 100vh;
+        background-repeat: no-repeat;
+        display: flex;
+        align-items: center;
+        padding: 0 20px;
+    }
+    .content h1{
+        font-size: 55px;
+        background: linear-gradient(90deg, rgb(118, 119, 119), rgb(249, 249, 251));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        margin-bottom: 0px;
+        line-height: 1.1;
+    }
+    .content h1 span{
+        font-size: 79px;
+        background: linear-gradient(90deg, rgb(235, 236, 237), rgb(196, 209, 222));
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    .content p{
+        font-size: 35px;
+        margin:auto;
+        margin-top:10px;
+        margin-bottom:47px;
+        color: rgb(226, 220, 220);
+        line-height: 1.4;
+    }
+    .btn button{
+        display: flex;
+        position: absolute;
+        padding: 15px 30px;
+        font-size: 20px;
+        background-color: rgb(2, 12, 35);
+        color:rgb(228, 230, 233);
+        border: 1px solid rgb(228, 230, 233);
+        border-radius: 20px;
+        left:2%;
+        bottom:19%;
+        cursor: pointer;
+        font-weight: bold;
+        transition: transform 0.3s ease;
+        margin:0;
+    }
+    .btn button:hover{
+        transform: translateY(-3px);
+    }
+    .about{
+        background-color: rgb(1, 3, 12);
+        min-height: 100vh;
+    }
+    .cards{
+        padding: 50px 20px;
+        display:flex;
+        flex-wrap: wrap;
+        gap:30px;
+        margin-top:0px;
+        top:40%;
+        margin-bottom:60px;
+        min-height: 100vh;
+        transition :transform 0.5s ease;
+    }
+    .card{
+        padding: 32px 28px;
+        border-radius: 32px;
+        max-width: 280px;
+        max-height:340px;
+        flex:1 1 300px;
+        line-height: 1.1;
+        transition :transform 0.5s ease;
+        box-shadow: 0px 8px 18px rgb(138, 138, 203);
+        border: 1px solid rgb(236, 233, 233);
+        background-color: rgb(225, 225, 229);
+    }
+    .card:hover{
+        transform :translateY(-8px);
+        box-shadow:0px 8px 18px rgb(173, 173, 209) ;
+        box-shadow: 10%;
+    }
+    .card h1 i{
+        size: 70px;
+    }
+    .card h1{
+        font-family: sans-serif;
+        font-size: 28px;
+        font-weight: bold;
+        text-align:center;
+        color:rgb(16, 11, 4);
+    }
+    .card p{
+        font-family: sans-serif;
+        font-size: 20px;
+        text-align:center;
+        color:rgb(31, 14, 2);
+    }
+    .section-title{
+        text-align:center;
+        font-size:48px;
+        font-family:sans-serif;
+        padding-top: 10%;
+        color:white;
+        margin:0;
+        top:10%;
+        margin-bottom:15px;
+    }
+    .section-description{
+        text-align:center;
+        font-size:22px;
+        font-family:sans-serif;
+        color:white;
+        max-width:900px;
+        margin:0 auto 50px auto;
+        line-height:1.6;
+    }
+    .info{
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        padding:80px 8%;
+        gap:50px;
+        background:rgb(0, 2, 26);
+    }
+    .inf{
+        left:0;
+        flex:1;
+    }
+    .inf h1{
+        font-size:40px;
+        padding-left: 8%;
+        margin-bottom:20px;
+        color: #e5e8ec;
+    }
+    .inf p{
+        font-size: 25px;
+        padding-left: 0%;
+        color: rgb(233, 235, 241);
+        line-height:1.8;
+        margin-bottom:20px; 
+    }
+    .inf-img{
+        flex:1;
+    }
+    .inf-img img{
+        right:0;
+        top:10%;
+        width: 100%;
+        border-radius:25px;
+    }
+    html{
+        scroll-behavior: smooth;
+    }
+    .footer{
+        background-color: #010c20;
+        color: white;
+        padding: 20px 20px 20px;                     
+    }
+    .footer-container{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-around;
+        gap: 30px;
+    }
+    .footer-section{
+        max-width: 300px;
+    }
+    .footer-section h2,
+    .footer-section h3{
+        margin-bottom: 15px;
+    }
+    .footer-section p,
+    .footer-section a{
+        color: #dcdcdc;
+        text-decoration: none;
+        line-height: 1.8;
+    }
+    .footer-section a:hover{
+        color: rgb(150, 171, 229);
+    }
+    .copyright{
+        text-align: center;
+        margin-top: 20px;
+    }
+    .contact{
+        background-color: rgb(3, 8, 40);
+        min-height: 100vh;
+        justify-content: center;
+        align-items: center;
+        padding-top: 20px;
+    }
+    .contac{
+        background-color: #dcdcdc;
+        width:800px;
+        height:520px;
+        margin-left: 25%;
+        border-radius: 30px;
+        justify-content: center;
+        align-items: center;
+        line-height: 1.8;
+    }
+    .contac h1{
+        color:#010c20;
+        font-size: 35px;
+        text-align: center;
+    }
+    .contac label{
+        font-size: 30px;
+        margin-left:20%;
+        padding:20px;
+        line-height: 1.8;
+    }
+    .contac select,
+    .contac input{
+        height:30px;
+    }
+    .contac button{
+        background-color: #010c20;
+        color:#dcdcdc;
+        width:200px;
+        margin-left:40%;
+        height:40px;
+        border-radius: 30px;
+    }
+    .gallery{
+        padding:80px 50px;
+        background:#f5f5f5;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+        
+    }
+    .gallery-section h1{
+        font-size:50px;
+        color:#012244;
+        margin-bottom:15px;
+        font-family:sans-serif;
+    }
+    .gallery-section p{
+        font-size:28px;
+        color:#555;
+        max-width:800px;
+        margin:0 auto 50px;
+        line-height:1.6;
+    }
+    .gallery-container{
+        display:grid;
+        grid-template-columns:repeat(4,1fr);
+        grid-auto-rows:250px;
+        gap:20px;
+    }
+    .gallery-container img{
+        width:100%;
+        height:100%;
+        object-fit:cover;
+        border-radius:20px;
+        transition:0.5s;
+        cursor:pointer;
+    }
+    .gallery-container img:hover{
+        transform:scale(1.08);
+        filter:brightness(1.1);
+        box-shadow:0 15px 30px rgba(0,0,0,0.3);
+    }
+    .big{
+        grid-column:span 2;
+        grid-row:span 3;
+    }
+    .wide{
+        grid-column:span 2;
+    }
+</style>
+</head>
+<script>
+        function showMessage(){
+            alert("Form submitted successfully!")
+        }
+    </script>
+<body>
+    <section id="home" class="hero">
+    <div class="logo">
+        <p><i class="fa-solid fa-globe"></i>AnuTravels</p>
+    </div>
+    <div class="content">
+        <h1>Welcome to <br><span>AnuTravels</span></h1>
+        <p>Your gateway to unforgettable travel experiences.<br> Explore the world with us and create memories<br> that last a lifetime.</p>
+    </div>
+    <div class="btn">
+        <button>See Tour options</button>
+    </div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#service">Services</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    </section><hr>
+    <section id="about" class="info">
+        <div class="inf">
+            <h1>About AnuTravels</h1>
+            <p>Welcome to AnuTravels, your trusted companion 
+               for memorable travel experiences.<br>
+               We are dedicated to helping travelers explore new 
+               destinations with comfort,convenience, and confidence. </p>
+            <p>Our services are designed to provide seamless trip
+               planning, reliable transportation, and exceptional 
+               customer support for every journey.</p>
+            <p>Whether you are traveling for leisure, business, 
+               or adventure, we striveto make every trip safe, 
+               affordable, and enjoyable. With a passion for connecting
+               people to amazing places, AnuTravels continues to create
+               lasting memories for travelers from all walks of life.</p>
+        </div>
+        <div class="inf-img">
+            <img src="travel.jpg">
+        </div>
+    </section><hr>
+    <section id="service" class="about">
+        <h1 class="section-title">Why Choose AnuTravels?</h1>
+        <p class="section-description">
+            Discover a smarter way to explore the world with reliable travel services,
+            real-time updates, exceptional comfort, and dedicated customer support.
+        </p>
+        <div class="cards">
+            <div class="card">
+                <h1><i class="fa-solid fa-book-atlas"></i>Smart Travel Planning</h1>
+                <p>Planning a trip has never been easier. Our travel platform helps you discover destinations, compare travel options, select the most convenient routes, and organize your entire journey in one place.<p>
+            </div>
+            <div class="card">
+                <h1><i class="fa-solid fa-location-crosshairs"></i>Real-Time Journey Tracking</h1>
+                <p>Stay connected to your journey at every step with real-time vehicle tracking and instant travel notifications. Receive updates about departure times, estimated arrivals, route changes, traffic conditions, and important travel announcements.</p>
+            </div>
+            <div class="card">
+                <h1><i class="fa-solid fa-user-shield"></i>Comfortable & Safe Travel</h1>
+                <p>We believe that every journey should be both comfortable and secure. Our vehicles are regularly inspected and maintained to meet high safety standards.</p>
+            </div>
+            <div class="card">
+                <h1><i class="fa-solid fa-hand-holding-medical"></i>Dedicated Customer Assistance</h1>
+                <p>Travel with peace of mind knowing that our customer support team is available around the clock to help you. Whether you need assistance with booking tickets, modifying reservations, finding travel <information class=""></information></p>
+            </div>
+        </div>
+    </section><hr>
+    <section id="gallery" class="gallery">
+        <img src="">
+    </section><hr>
+    <section class="gallery-section" id="gallery">
+    <h1>Explore Our Destinations</h1>
+    <p>
+        Discover breathtaking landscapes, vibrant cities, and unforgettable
+        adventures from around the world.
+    </p>
+    <h1>Travel Gallery</h1>
+    <div class="gallery-container">
+        <img src="travel1.jpg" class="big">
+        <img src="travel2.webp">
+        <img src="travel3.jpg" class="big">
+        <img src="travel4.jpg">
+        <img src="travel5.jpg" class="wide">
+        <img src="travel6.webp">
+        <img src="travel8.jpg" class="wide">
+    </div>
+    </section><hr>
+    <section id="contact" class="contact">
+            <div class="contac">
+                <form method="post">
+                    <h1>Contact Form</h1>
+                    <label class="type">Name:</label>
+                        <input type="text" placeholder="Enter your name"><br>
+                    <label class="type">Phone number:</label>
+                        <input minlength="10" placeholder="Enter your phone number"><br>
+                    <label class="type">Email Address:</label>
+                        <input placeholder="Enter your Email Address"><br>
+                    <label class="type">Address:</label>
+                        <input type="text" placeholder="address"><br>
+                    <label class="type">Departure city:</label>
+                        <input type="text" placeholder="city name"><br>
+                    <label class="type">Arrival city:</label>
+                        <input type ="text" placeholder="city name"><br>
+                    <label class="type">Mode of transport:</label>
+                    <select>
+                        <option>Car</option>
+                        <option>Bus</option>
+                        <option>Flight</option>
+                    </select><br>
+                    <button type="submit" onclick="showMessage()">Submit</button>
+            </form> 
+            </div>   
+    </section><hr>
+    <footer id="footer" class="footer">
+    <div class="footer-container">
+        <div class="footer-section">
+            <h2>AnuTravels</h2>
+            <p>
+                Your trusted travel partner for comfortable, safe, and memorable
+                journeys. Explore new destinations and create unforgettable memories with us.
+            </p>
+        </div>
+        <div class="footer-section">
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a><br>
+            <a href="#about">About</a><br>
+            <a href="#services">Services</a><br>
+            <a href="#contact">Contact</a>
+        </div>
+        <div class="footer-section">
+            <h3>Our Services</h3>
+            <p>✓ Tour Packages</p>
+            <p>✓ Hotel Booking</p>
+            <p>✓ Vehicle Rental</p>
+            <p>✓ Travel Assistance</p>
+        </div>
+        <div class="footer-section">
+            <h3>Contact Us</h3>
+            <p>📍 Virudhunagar, Tamil Nadu, India</p>
+            <p>📞 +91 98765 43210</p>
+            <p>✉️ info@anutravels.com</p>
+        </div>
+    </div><hr>
+    <div class="copyright">
+        <p>2026 AnuTravels. All Rights Reserved.</p>
+    </div>
+</footer>
+</body>
+</html>
